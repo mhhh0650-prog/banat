@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة الشحن</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf7f2;--card:#fff;--tx:#1f2937;--mu:#6b7280;--ac:#c2410c;--ac2:#fff;--bd:#e5e0d8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140f;--card:#221e17;--tx:#f3efe8;--mu:#a8a193;--ac:#fb923c;--ac2:#17140f;--bd:#3a342a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17140f;--card:#221e17;--tx:#f3efe8;--mu:#a8a193;--ac:#fb923c;--ac2:#17140f;--bd:#3a342a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+select,input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.row{display:flex;align-items:center;gap:8px}
+.row button{width:48px;height:48px;font-size:24px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);cursor:pointer}
+.row input{text-align:center;flex:1}
+.res{text-align:center}
+.big{font-size:38px;font-weight:bold;color:var(--ac)}
+.mu{color:var(--mu);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav a{flex:1;text-align:center;padding:10px 6px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}
+nav a.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:bold}
+section{display:none}
+section.on{display:block}
+.cb{font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--ac);border-radius:10px;background:transparent;color:var(--ac);cursor:pointer;margin-top:8px;width:100%}
+.cb.sol{background:var(--ac);color:var(--ac2);margin:0 0 12px}
+.note{font-size:13px;color:var(--mu);border:1px dashed var(--bd);border-radius:10px;padding:10px;margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>🚚 حاسبة الشحن</h1>
+<nav><a href="#gov" data-t="gov">المحافظات</a><a href="#cairo" data-t="cairo">القاهرة والجيزة والقليوبية</a><a href="#fast" data-t="fast">🚀 شحن سريع بعربون</a></nav>
+<section id="gov">
+<div class="card">
+<label for="g">المحافظة</label>
+<select id="g"></select>
+<div style="height:14px"></div>
+<label for="n">عدد الأطقم</label>
+<div class="row">
+<button type="button" id="p">+</button>
+<input id="n" type="number" inputmode="numeric" min="1" max="25" value="1">
+<button type="button" id="m">−</button>
+</div>
+</div>
+<div class="card res">
+<div class="mu">سعر الشحن</div>
+<div class="big" id="r">—</div>
+<div class="mu" id="s"></div>
+<div style="height:8px"></div>
+<div><b id="gd"></b></div>
+<div class="mu" id="gt"></div>
+</div>
+<button type="button" class="cb sol" id="gc">📋 انسخي ملخص الطلب للواتساب</button>
+<div class="note">⚠️ لازم العميل يبعت عربون بقيمة مصاريف الشحن عشان يتأكد الأوردر.</div>
+<div class="card"><h3 style="margin:0 0 6px">💳 تحويل العربون</h3><div dir="ltr" style="text-align:right;font-size:24px;font-weight:bold;color:var(--ac)">01093025300</div><div class="mu">فودافون كاش وإنستا باي</div><div class="mu">باسم: محمد حسين</div><button type="button" class="cb" data-c="01093025300">📋 نسخ الرقم</button></div>
+</section>
+<section id="cairo">
+<div class="card">
+<label for="cg">المحافظة</label>
+<select id="cg"><option value="0">القاهرة</option><option value="1">الجيزة</option><option value="2">القليوبية</option></select>
+<div style="height:14px"></div>
+<label for="cn">عدد الأطقم</label>
+<div class="row">
+<button type="button" id="cp">+</button>
+<input id="cn" type="number" inputmode="numeric" min="1" max="30" value="1">
+<button type="button" id="cm">−</button>
+</div>
+</div>
+<div class="card res">
+<div class="mu">سعر الشحن</div>
+<div class="big" id="cr">—</div>
+<div class="mu" id="cs"></div>
+<div class="mu" id="ct"></div>
+</div>
+<button type="button" class="cb sol" id="cc">📋 انسخي ملخص الطلب للواتساب</button>
+</section>
+<section id="fast">
+<div class="card">
+<h3 style="margin:0 0 6px">🚀 خدمة الشحن السريع (جديدة)</h3>
+<div class="mu">متاحة في القاهرة والجيزة والقليوبية فقط، والخدمة اختيارية.</div>
+<div style="height:14px"></div>
+<label for="fn">عدد الأطقم</label>
+<div class="row">
+<button type="button" id="fp">+</button>
+<input id="fn" type="number" inputmode="numeric" min="1" value="1">
+<button type="button" id="fm">−</button>
+</div>
+</div>
+<div class="card res">
+<div class="mu">سعر الشحن السريع</div>
+<div class="big" id="fr">—</div>
+<div class="mu" id="fs"></div>
+<div class="mu">مدة الشحن: من يوم لـ يومين</div>
+<div style="height:8px"></div>
+<div><b id="fb">العربون المطلوب: 100 جنيه لكل طقم</b></div>
+<div class="mu" id="fd"></div>
+</div>
+<button type="button" class="cb sol" id="fc">📋 انسخي ملخص الطلب للواتساب</button>
+<div class="card">
+<h3 style="margin:0 0 6px">نظام الخدمة</h3>
+<ol style="margin:0;padding-right:20px">
+<li>لازم تدفعي عربون 100 جنيه لكل طقم قبل تأكيد الأوردر.</li>
+<li>سعر الشحن السريع 200 جنيه لكل طقم.</li>
+<li>مدة الشحن من يوم لـ يومين، والأوردر بيوصل لحد باب البيت.</li>
+<li>فيه متابعة معاكي ورسائل تأكيد منظمة لحد ما الأوردر يوصل.</li>
+</ol>
+</div>
+<div class="note">⚠️ مفيش تأكيد لأي أوردر شحن سريع من غير عربون 100 جنيه لكل طقم.</div>
+<div class="card"><h3 style="margin:0 0 6px">💳 تحويل العربون</h3><div dir="ltr" style="text-align:right;font-size:24px;font-weight:bold;color:var(--ac)">01093025300</div><div class="mu">فودافون كاش وإنستا باي</div><div class="mu">باسم: محمد حسين</div><button type="button" class="cb" data-c="01093025300">📋 نسخ الرقم</button></div>
+</section>
+</main>
+<script>
+var D=[
+["الإسكندرية",[280,520,750,960,1150,1320,1470,1600,1710,1800,1958,2112,2262,2408,2550,2688,2822,2952,3078,3200,3318,3432,3542,3648,3750]],
+["البحيرة",[280,520,750,960,1150,1320,1470,1600,1710,1800,1958,2112,2262,2408,2550,2688,2822,2952,3078,3200,3318,3432,3542,3648,3750]],
+["المنوفية",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["الشرقية",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["الغربية",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["الدقهلية",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["دمياط",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["طنطا",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["كفر الشيخ",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["بورسعيد",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["الإسماعيلية",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["السويس",[300,560,810,1040,1250,1440,1610,1760,1890,2000,2178,2352,2522,2688,2850,3008,3162,3312,3458,3600,3738,3872,4002,4128,4250]],
+["الفيوم",[330,620,900,1160,1400,1620,1820,2000,2160,2300,2508,2712,2912,3108,3300,3488,3672,3852,4028,4200,4368,4532,4692,4848,5000]],
+["بني سويف",[330,620,900,1160,1400,1620,1820,2000,2160,2300,2508,2712,2912,3108,3300,3488,3672,3852,4028,4200,4368,4532,4692,4848,5000]],
+["المنيا",[330,620,900,1160,1400,1620,1820,2000,2160,2300,2508,2712,2912,3108,3300,3488,3672,3852,4028,4200,4368,4532,4692,4848,5000]],
+["أسيوط",[330,620,900,1160,1400,1620,1820,2000,2160,2300,2508,2712,2912,3108,3300,3488,3672,3852,4028,4200,4368,4532,4692,4848,5000]],
+["سوهاج",[330,620,900,1160,1400,1620,1820,2000,2160,2300,2508,2712,2912,3108,3300,3488,3672,3852,4028,4200,4368,4532,4692,4848,5000]],
+["قنا",[370,700,1020,1320,1600,1860,2100,2320,2520,2700,2948,3192,3432,3668,3900,4128,4352,4572,4788,5000,5208,5412,5612,5808,6000]],
+["الأقصر",[370,700,1020,1320,1600,1860,2100,2320,2520,2700,2948,3192,3432,3668,3900,4128,4352,4572,4788,5000,5208,5412,5612,5808,6000]],
+["أسوان",[370,700,1020,1320,1600,1860,2100,2320,2520,2700,2948,3192,3432,3668,3900,4128,4352,4572,4788,5000,5208,5412,5612,5808,6000]],
+["البحر الأحمر",[370,700,1020,1320,1600,1860,2100,2320,2520,2700,2948,3192,3432,3668,3900,4128,4352,4572,4788,5000,5208,5412,5612,5808,6000]],
+["مطروح",[370,700,1020,1320,1600,1860,2100,2320,2520,2700,2948,3192,3432,3668,3900,4128,4352,4572,4788,5000,5208,5412,5612,5808,6000]],
+["الساحل الشمالي",[390,740,1080,1400,1700,1980,2240,2480,2700,2900,3168,3432,3692,3948,4200,4448,4692,4932,5168,5400,5628,5852,6072,6288,6500]],
+["شرم الشيخ",[420,800,1170,1520,1850,2160,2450,2720,2970,3200,3498,3792,4082,4368,4650,4928,5202,5472,5738,6000,6258,6512,6762,7008,7250]],
+["الوادي الجديد",[420,800,1170,1520,1850,2160,2450,2720,2970,3200,3498,3792,4082,4368,4650,4928,5202,5472,5738,6000,6258,6512,6762,7008,7250]]
+];
+var g=document.getElementById("g"),n=document.getElementById("n"),r=document.getElementById("r"),s=document.getElementById("s");
+D.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d[0];g.appendChild(o);});
+function calc(){
+var q=parseInt(n.value,10);
+document.getElementById("gd").textContent="";document.getElementById("gt").textContent="";
+if(!q||q<1){r.textContent="—";s.textContent="اكتبي عدد الأطقم";return;}
+if(q>25){r.textContent="—";s.textContent="لأكتر من 25 طقم كلمينا على واتساب";return;}
+var p=D[g.value][1][q-1];
+r.textContent=p.toLocaleString("en-US")+" جنيه";
+document.getElementById("gd").textContent="العربون المطلوب: "+p.toLocaleString("en-US")+" جنيه";
+document.getElementById("gt").textContent="مدة الشحن: يومين";
+s.textContent=D[g.value][0]+" · "+q+" طقم";
+}
+document.getElementById("p").onclick=function(){n.value=Math.min(25,(parseInt(n.value,10)||0)+1);calc();};
+document.getElementById("m").onclick=function(){n.value=Math.max(1,(parseInt(n.value,10)||2)-1);calc();};
+g.onchange=calc;n.oninput=calc;calc();
+var cg=document.getElementById("cg"),cn=document.getElementById("cn"),cr=document.getElementById("cr"),cs=document.getElementById("cs"),ct=document.getElementById("ct");
+var CN=["القاهرة","الجيزة","القليوبية"],CT=["التوصيل خلال 3 أيام","التوصيل خلال 3 أيام","التوصيل خلال 4 إلى 5 أيام"];
+function ccalc(){
+var q=parseInt(cn.value,10);
+ct.textContent="الشحن خلال من 3 أيام لـ 5 أيام";
+if(!q||q<1){cr.textContent="—";cs.textContent="اكتبي عدد الأطقم";return;}
+if(q>30){cr.textContent="—";cs.textContent="لأكتر من 30 طقم كلمينا على واتساب";return;}
+cr.textContent=(70+25*q).toLocaleString("en-US")+" جنيه";
+cs.textContent=CN[cg.value]+" · "+q+" طقم";
+}
+document.getElementById("cp").onclick=function(){cn.value=Math.min(30,(parseInt(cn.value,10)||0)+1);ccalc();};
+document.getElementById("cm").onclick=function(){cn.value=Math.max(1,(parseInt(cn.value,10)||2)-1);ccalc();};
+cg.onchange=ccalc;cn.oninput=ccalc;ccalc();
+function tab(){
+var h=(location.hash||"").replace("#","");
+if(h!=="cairo"&&h!=="fast")h="gov";
+["gov","cairo","fast"].forEach(function(t){document.getElementById(t).className=(t===h)?"on":"";});
+document.querySelectorAll("nav a").forEach(function(a){a.className=(a.getAttribute("data-t")===h)?"on":"";});
+}
+var fn=document.getElementById("fn"),fr=document.getElementById("fr"),fs=document.getElementById("fs"),fd=document.getElementById("fd");
+function fcalc(){
+var q=parseInt(fn.value,10);
+document.getElementById("fb").textContent="العربون المطلوب: 100 جنيه لكل طقم";
+if(!q||q<1){fr.textContent="—";fs.textContent="اكتبي عدد الأطقم";fd.textContent="";return;}
+var t=200*q;
+fr.textContent=t.toLocaleString("en-US")+" جنيه";
+fs.textContent=q+" طقم × 200 جنيه";
+document.getElementById("fb").textContent="العربون المطلوب: "+(100*q).toLocaleString("en-US")+" جنيه ("+q+" × 100)";
+fd.textContent="المتبقي من الشحن بعد العربون: "+(t-100*q).toLocaleString("en-US")+" جنيه";
+}
+document.getElementById("fp").onclick=function(){fn.value=(parseInt(fn.value,10)||0)+1;fcalc();};
+document.getElementById("fm").onclick=function(){fn.value=Math.max(1,(parseInt(fn.value,10)||2)-1);fcalc();};
+fn.oninput=fcalc;fcalc();
+function cp(t,b){var o=b.textContent;function ok(){b.textContent="✅ اتنسخ";setTimeout(function(){b.textContent=o;},1500);}
+function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(a);}
+try{navigator.clipboard.writeText(t).then(ok,fb);}catch(e){fb();}}
+var PAY="تحويل العربون على: 01093025300 (فودافون كاش / إنستا باي) باسم محمد حسين";
+document.querySelectorAll(".cb[data-c]").forEach(function(b){b.onclick=function(){cp(b.getAttribute("data-c"),b);};});
+document.getElementById("gc").onclick=function(){var q=parseInt(n.value,10);if(!q||q<1||q>25)return;var p=D[g.value][1][q-1];cp("طلب شحن\nالمحافظة: "+D[g.value][0]+"\nعدد الأطقم: "+q+"\nسعر الشحن: "+p+" جنيه\nمدة الشحن: يومين\nالعربون المطلوب: "+p+" جنيه\n"+PAY,this);};
+document.getElementById("cc").onclick=function(){var q=parseInt(cn.value,10);if(!q||q<1||q>30)return;cp("طلب شحن\nالمحافظة: "+CN[cg.value]+"\nعدد الأطقم: "+q+"\nسعر الشحن: "+(70+25*q)+" جنيه\nمدة الشحن: من 3 أيام لـ 5 أيام",this);};
+document.getElementById("fc").onclick=function(){var q=parseInt(fn.value,10);if(!q||q<1)return;cp("طلب شحن سريع\nعدد الأطقم: "+q+"\nسعر الشحن السريع: "+(200*q)+" جنيه\nالعربون المطلوب: "+(100*q)+" جنيه (100 جنيه لكل طقم)\nمدة الشحن: من يوم لـ يومين\n"+PAY,this);};
+window.addEventListener("hashchange",tab);tab();
+</script>
+</body>
+</html>
